@@ -1,9 +1,19 @@
 import { Link } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
+import heroImg from "@/assets/hero-wedding-hall.jpg";
 
 const HeroSection = () => {
   return (
-    <section className="relative h-[100svh] min-h-[600px] flex items-center justify-center overflow-hidden bg-foreground">
+    <section className="relative h-[100svh] min-h-[600px] flex items-center justify-center overflow-hidden">
+      {/* Background image */}
+      <img
+        src={heroImg}
+        alt="Sri Velavan Thirumana Mahal grand interior"
+        className="absolute inset-0 w-full h-full object-cover"
+        loading="eager"
+      />
+      {/* Gradient overlay */}
+      <div className="absolute inset-0 gradient-hero" />
 
       {/* Content */}
       <div className="relative z-10 text-center px-5 max-w-3xl mx-auto animate-fade-up">
