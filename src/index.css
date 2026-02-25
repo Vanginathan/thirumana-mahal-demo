@@ -1,96 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Wedding cream & gold palette — HSL values */
+    --background: 36 47% 96%;       /* #FAF7F2 cream */
+    --foreground: 22 37% 17%;       /* #3B2A1A brown-dark */
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;              /* white */
+    --card-foreground: 22 37% 17%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 22 37% 17%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 37 38% 49%;          /* #C9A96E gold */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 36 47% 80%;        /* #E8D5B0 gold-light */
+    --secondary-foreground: 22 37% 17%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 36 47% 96%;
+    --muted-foreground: 14 17% 44%; /* #8B6355 brown-light */
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 36 47% 80%;
+    --accent-foreground: 22 37% 17%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 4 72% 46%;       /* #C0392B booked red */
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 36 47% 80%;
+    --input: 36 47% 80%;
+    --ring: 37 38% 49%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 98%;
+    /* Custom tokens */
+    --gold: 37 38% 49%;
+    --gold-light: 36 47% 80%;
+    --gold-dark: 30 31% 50%;        /* #A8845A */
+    --brown-dark: 22 37% 17%;
+    --brown-mid: 17 21% 29%;        /* #5C4033 */
+    --brown-light: 14 17% 44%;
+    --available: 120 20% 52%;       /* #6B9E6B */
+    --booked: 4 72% 46%;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-background: 36 47% 96%;
+    --sidebar-foreground: 22 37% 17%;
+    --sidebar-primary: 37 38% 49%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 36 47% 80%;
+    --sidebar-accent-foreground: 22 37% 17%;
+    --sidebar-border: 36 47% 80%;
+    --sidebar-ring: 37 38% 49%;
   }
 }
 
@@ -100,6 +64,69 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-lora;
   }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-playfair;
+  }
+}
+
+@layer utilities {
+  .text-brown-mid {
+    color: hsl(var(--brown-mid));
+  }
+  .text-brown-light {
+    color: hsl(var(--brown-light));
+  }
+  .text-brown-dark {
+    color: hsl(var(--brown-dark));
+  }
+  .bg-cream {
+    background-color: hsl(var(--background));
+  }
+  .bg-gold-light {
+    background-color: hsl(var(--gold-light));
+  }
+  .border-gold-light {
+    border-color: hsl(var(--gold-light));
+  }
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+  .bg-available {
+    background-color: hsl(var(--available));
+  }
+  .bg-booked {
+    background-color: hsl(var(--booked));
+  }
+  .gradient-hero {
+    background: linear-gradient(180deg, hsla(22, 37%, 17%, 0.55) 0%, hsla(22, 37%, 17%, 0.25) 100%);
+  }
+  .gradient-gold {
+    background: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--gold-light)) 100%);
+  }
+  .font-label {
+    @apply font-poppins text-xs font-semibold uppercase tracking-widest;
+    color: hsl(var(--brown-light));
+  }
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-whatsapp {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.4s ease-out forwards;
+}
+
+.animate-pulse-slow {
+  animation: pulse-whatsapp 3s ease-in-out infinite;
 }
