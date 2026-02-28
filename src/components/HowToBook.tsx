@@ -1,3 +1,5 @@
+
+"HowToBook.tsx"
 import { CalendarCheck, MessageCircle, CheckCircle } from "lucide-react";
 
 const steps = [

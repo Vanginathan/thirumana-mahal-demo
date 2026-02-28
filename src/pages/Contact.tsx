@@ -1,143 +1,307 @@
 import { useState } from "react";
-import { Phone, MessageCircle, MapPin, Clock, Send } from "lucide-react";
+import { Phone, MessageCircle, MapPin, Clock, Send, Loader2 } from "lucide-react";
+import { z } from "zod";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "convex/react";
+import { api } from "../../convex/_generated/api";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import PageHero from "@/components/PageHero";
 import { HALL, generateWhatsAppLink } from "@/lib/constants";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/contexts/LanguageContext";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+
+const contactSchema = z.object({
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  phone: z.string().regex(/^[6-9]\d{9}$/, "Enter valid 10-digit mobile number"),
+  email: z.string().email("Invalid email").optional().or(z.literal("")),
+  weddingDate: z.string().optional(),
+  guests: z.string().optional(),
+  message: z.string().optional(),
+});
+
+type ContactForm = z.infer<typeof contactSchema>;
 
 const Contact = () => {
   const { toast } = useToast();
-  const [form, setForm] = useState({ name: "", phone: "", email: "", weddingDate: "", guests: "", message: "" });
+  const { t } = useLanguage();
   const [submitting, setSubmitting] = useState(false);
+  const createInquiry = useMutation(api.bookings.createInquiry);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.name || !form.phone) return;
+  const form = useForm<ContactForm>({
+    resolver: zodResolver(contactSchema),
+    defaultValues: {
+      name: "",
+      phone: "",
+      email: "",
+      weddingDate: "",
+      guests: "",
+      message: "",
+    },
+  });
+
+  const onSubmit = async (data: ContactForm) => {
     setSubmitting(true);
-    setTimeout(() => {
+    try {
+      await createInquiry({
+        name: data.name,
+        phone: data.phone,
+        email: data.email,
+        weddingDate: data.weddingDate,
+        guests: data.guests,
+        message: data.message,
+      });
+
+      toast({
+        title: t("contact.success"),
+        description: t("contact.successDesc"),
+      });
+      form.reset();
+    } catch (error) {
+      toast({
+        title: t("contact.error"),
+        description: t("contact.errorDesc"),
+        variant: "destructive",
+      });
+    } finally {
       setSubmitting(false);
-      toast({ title: "Inquiry Sent!", description: "We will contact you within 2 hours." });
-      setForm({ name: "", phone: "", email: "", weddingDate: "", guests: "", message: "" });
-    }, 1000);
+    }
   };
 
-  const inputClass = "w-full h-13 border border-secondary rounded-sm bg-card px-4 py-3 font-lora text-base text-foreground focus:border-primary focus:ring-2 focus:ring-primary/15 outline-none transition-all";
-  const labelClass = "font-poppins text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-1.5 block";
-
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen flex flex-col">
       <Navbar />
-      <PageHero title="Contact Us" subtitle="We'd love to hear from you" />
+      <PageHero
+        title={t("contact.title")}
+        subtitle={t("contact.subtitle")}
+        backgroundImage="/hall-hero.jpg"
+      />
 
-      <section className="py-12 md:py-20">
-        <div className="container mx-auto px-5 md:px-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
-            {/* Contact form */}
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div>
-                <label className={labelClass}>Your Name *</label>
-                <input className={inputClass} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} required placeholder="Enter your full name" />
-              </div>
-              <div>
-                <label className={labelClass}>Phone Number *</label>
-                <input className={inputClass} type="tel" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} required placeholder="+91 XXXXX XXXXX" />
-              </div>
-              <div>
-                <label className={labelClass}>Email</label>
-                <input className={inputClass} type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} placeholder="your@email.com" />
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className={labelClass}>Wedding Date</label>
-                  <input className={inputClass} type="date" value={form.weddingDate} onChange={e => setForm({ ...form, weddingDate: e.target.value })} />
-                </div>
-                <div>
-                  <label className={labelClass}>Guest Count</label>
-                  <input className={inputClass} type="number" value={form.guests} onChange={e => setForm({ ...form, guests: e.target.value })} placeholder="200" />
-                </div>
-              </div>
-              <div>
-                <label className={labelClass}>Message</label>
-                <textarea className={`${inputClass} min-h-[120px] resize-y`} value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} placeholder="Tell us about your event..." />
-              </div>
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full font-poppins text-xs font-semibold uppercase tracking-wider bg-primary text-primary-foreground py-4 rounded-sm hover:bg-gold-dark transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+      <div className="flex-grow container mx-auto px-4 py-12">
+        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          {/* Contact Form */}
+          <Card>
+            <CardContent className="p-6">
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{t("contact.name")}</FormLabel>
+                        <FormControl>
+                          <Input placeholder={t("contact.namePlaceholder")} {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="phone"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{t("contact.phone")}</FormLabel>
+                        <FormControl>
+                          <Input
+                            type="tel"
+                            placeholder={t("contact.phonePlaceholder")}
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{t("contact.email")}</FormLabel>
+                        <FormControl>
+                          <Input
+                            type="email"
+                            placeholder={t("contact.emailPlaceholder")}
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="weddingDate"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{t("contact.weddingDate")}</FormLabel>
+                        <FormControl>
+                          <Input type="date" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="guests"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{t("contact.guests")}</FormLabel>
+                        <FormControl>
+                          <Input
+                            type="number"
+                            placeholder={t("contact.guestsPlaceholder")}
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="message"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{t("contact.message")}</FormLabel>
+                        <FormControl>
+                          <Textarea
+                            placeholder={t("contact.messagePlaceholder")}
+                            rows={4}
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <Button type="submit" className="w-full" disabled={submitting}>
+                    {submitting ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        {t("contact.submitting")}
+                      </>
+                    ) : (
+                      <>
+                        <Send className="mr-2 h-4 w-4" />
+                        {t("contact.submit")}
+                      </>
+                    )}
+                  </Button>
+                </form>
+              </Form>
+            </CardContent>
+          </Card>
+
+          {/* Contact Info */}
+          <div className="space-y-6">
+            {/* Quick Actions */}
+            <div className="grid grid-cols-1 gap-4">
+              <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+                <CardContent className="p-6 flex items-center gap-4">
+                  <div className="bg-primary/10 p-3 rounded-full">
+                    <Phone className="h-6 w-6 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-1">{t("contact.callUs")}</h3>
+
+                    <a
+                      href={`tel:${HALL.phone}`}
+                      className="text-sm text-muted-foreground hover:text-primary"
+                    >
+                      {HALL.phone}
+                    </a>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card
+                className="hover:shadow-lg transition-shadow cursor-pointer"
+                onClick={() => window.open(generateWhatsAppLink("Hello! I want to inquire about booking"), "_blank")}
               >
-                {submitting ? "Sending..." : <><Send size={14} /> Send Inquiry</>}
-              </button>
-            </form>
+                <CardContent className="p-6 flex items-center gap-4">
+                  <div className="bg-whatsapp/10 p-3 rounded-full">
+                    <MessageCircle className="h-6 w-6 text-whatsapp" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-1">{t("contact.whatsapp")}</h3>
+                    <p className="text-sm text-muted-foreground">
+                      Quick response guaranteed
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
 
-            {/* Contact info */}
-            <div className="space-y-6">
-              <div className="bg-card border border-secondary rounded-lg p-8">
-                <h3 className="font-playfair text-xl font-semibold text-foreground mb-6">Get in Touch</h3>
-                <div className="space-y-5">
-                  <div className="flex items-start gap-3">
-                    <Phone size={18} className="text-primary mt-0.5 shrink-0" />
-                    <div>
-                      <p className="font-poppins text-sm font-semibold text-foreground">Phone</p>
-                      <p className="text-brown-mid text-sm">{HALL.phone}</p>
-                    </div>
+              <Card className="hover:shadow-lg transition-shadow">
+                <CardContent className="p-6 flex items-center gap-4">
+                  <div className="bg-primary/10 p-3 rounded-full">
+                    <MapPin className="h-6 w-6 text-primary" />
                   </div>
-                  <div className="flex items-start gap-3">
-                    <MessageCircle size={18} className="text-primary mt-0.5 shrink-0" />
-                    <div>
-                      <p className="font-poppins text-sm font-semibold text-foreground">WhatsApp</p>
-                      <p className="text-brown-mid text-sm">{HALL.phone}</p>
-                    </div>
+                  <div>
+                    <h3 className="font-semibold mb-1">{t("contact.visitUs")}</h3>
+                    <p className="text-sm text-muted-foreground">{HALL.address}</p>
                   </div>
-                  <div className="flex items-start gap-3">
-                    <MapPin size={18} className="text-primary mt-0.5 shrink-0" />
-                    <div>
-                      <p className="font-poppins text-sm font-semibold text-foreground">Address</p>
-                      <p className="text-brown-mid text-sm">{HALL.address}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Clock size={18} className="text-primary mt-0.5 shrink-0" />
-                    <div>
-                      <p className="font-poppins text-sm font-semibold text-foreground">Hours</p>
-                      <p className="text-brown-mid text-sm">Mon – Sun: 9:00 AM – 8:00 PM</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                </CardContent>
+              </Card>
 
-              {/* Quick actions */}
-              <div className="grid grid-cols-1 gap-3">
-                <a href={`tel:${HALL.phone.replace(/\s/g, "")}`} className="flex items-center justify-center gap-2 font-poppins text-xs font-semibold uppercase tracking-wider border-2 border-primary text-primary py-3 rounded-sm hover:bg-primary hover:text-primary-foreground transition-colors">
-                  <Phone size={14} /> Call Now
-                </a>
-                <a href={generateWhatsAppLink()} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 font-poppins text-xs font-semibold uppercase tracking-wider bg-whatsapp text-primary-foreground py-3 rounded-sm hover:opacity-90 transition-opacity">
-                  <MessageCircle size={14} /> WhatsApp
-                </a>
-              </div>
+              <Card className="hover:shadow-lg transition-shadow">
+                <CardContent className="p-6 flex items-center gap-4">
+                  <div className="bg-primary/10 p-3 rounded-full">
+                    <Clock className="h-6 w-6 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-1">Business Hours</h3>
+                    <p className="text-sm text-muted-foreground">{t("contact.hours")}</p>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
+
+            {/* Map */}
+            <Card>
+              <CardContent className="p-0">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.3!2d78.9597!3d11.7401!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTHCsDQ0JzI0LjQiTiA3OMKwNTcnMzQuOSJF!5e0!3m2!1sen!2sin!4v1234567890"
+                  width="100%"
+                  height="300"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="rounded-lg"
+                ></iframe>
+              </CardContent>
+            </Card>
           </div>
         </div>
-      </section>
-
-      {/* Google Maps */}
-      <section className="pb-0">
-        <iframe
-          src={HALL.googleMapsEmbedUrl}
-          width="100%"
-          height="400"
-          style={{ border: 0 }}
-          allowFullScreen
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          title="Location Map"
-        />
-      </section>
+      </div>
 
       <Footer />
       <WhatsAppFloat />
-    </div>
+    </div >
   );
 };
 

@@ -1,19 +1,22 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Globe } from "lucide-react";
 import { HALL } from "@/lib/constants";
-
-const navLinks = [
-  { label: "Home", path: "/" },
-  { label: "Gallery", path: "/gallery" },
-  { label: "Services", path: "/services" },
-  { label: "Availability", path: "/availability" },
-  { label: "Contact", path: "/contact" },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
+import { Button } from "./ui/button";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const { language, setLanguage, t } = useLanguage();
+
+  const navLinks = [
+    { label: t("nav.home"), path: "/" },
+    { label: t("nav.gallery"), path: "/gallery" },
+    { label: t("nav.services"), path: "/services" },
+    { label: t("nav.availability"), path: "/availability" },
+    { label: t("nav.contact"), path: "/contact" },
+  ];
 
   return (
     <nav className="sticky top-0 z-50 bg-card border-b border-secondary shadow-sm">
@@ -31,18 +34,29 @@ const Navbar = () => {
             <Link
               key={link.path}
               to={link.path}
-              className={`font-poppins text-sm font-medium transition-colors hover:text-primary ${
-                location.pathname === link.path ? "text-primary" : "text-foreground"
-              }`}
+              className={`font-poppins text-sm font-medium transition-colors hover:text-primary ${location.pathname === link.path ? "text-primary" : "text-foreground"
+                }`}
             >
               {link.label}
             </Link>
           ))}
+
+          {/* Language Toggle */}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setLanguage(language === "en" ? "ta" : "en")}
+            className="flex items-center gap-2"
+          >
+            <Globe className="h-4 w-4" />
+            {language === "en" ? "தமிழ்" : "English"}
+          </Button>
+
           <Link
             to="/contact"
             className="font-poppins text-xs font-semibold uppercase tracking-wider bg-primary text-primary-foreground px-6 py-3 rounded-sm hover:bg-gold-dark transition-colors"
           >
-            Book Now
+            {t("nav.bookNow")}
           </Link>
         </div>
 
@@ -64,19 +78,32 @@ const Navbar = () => {
               key={link.path}
               to={link.path}
               onClick={() => setOpen(false)}
-              className={`font-poppins text-lg font-medium py-4 border-b border-secondary transition-colors ${
-                location.pathname === link.path ? "text-primary" : "text-foreground"
-              }`}
+              className={`font-poppins text-lg font-medium py-4 border-b border-secondary transition-colors ${location.pathname === link.path ? "text-primary" : "text-foreground"
+                }`}
             >
               {link.label}
             </Link>
           ))}
+
+          {/* Mobile Language Toggle */}
+          <Button
+            variant="ghost"
+            onClick={() => {
+              setLanguage(language === "en" ? "ta" : "en");
+              setOpen(false);
+            }}
+            className="mt-4 flex items-center justify-center gap-2"
+          >
+            <Globe className="h-4 w-4" />
+            {language === "en" ? "தமிழ்" : "English"}
+          </Button>
+
           <Link
             to="/contact"
             onClick={() => setOpen(false)}
             className="mt-8 font-poppins text-sm font-semibold uppercase tracking-wider bg-primary text-primary-foreground px-6 py-4 rounded-sm text-center hover:bg-gold-dark transition-colors"
           >
-            Book Now
+            {t("nav.bookNow")}
           </Link>
         </div>
       )}

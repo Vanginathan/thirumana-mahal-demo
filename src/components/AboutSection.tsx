@@ -1,3 +1,4 @@
+"AboutSection.tsx"
 import { Users, Award, CalendarHeart } from "lucide-react";
 import { HALL } from "@/lib/constants";
 
@@ -27,8 +28,8 @@ const AboutSection = () => {
           <div className="w-12 h-px bg-primary mx-auto mb-4" />
           <h2 className="font-playfair text-3xl md:text-4xl font-semibold text-foreground mb-6">About Our Hall</h2>
           <p className="text-brown-mid leading-relaxed">
-            Located in the heart of Chinnasalem, Sri Velavan Thirumana Mahal has been creating beautiful wedding memories since {HALL.established}. 
-            With a passion for excellence, our team ensures every detail of your special day is handled with care. 
+            Located in the heart of Chinnasalem, Sri Velavan Thirumana Mahal has been creating beautiful wedding memories since {HALL.established}.
+            With a passion for excellence, our team ensures every detail of your special day is handled with care.
             From elegant decorations to world-class catering, we transform your vision into reality.
           </p>
         </div>

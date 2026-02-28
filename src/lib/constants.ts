@@ -1,3 +1,5 @@
+
+"constants.ts"
 export const HALL = {
   name: "Sri Velavan Thirumana Mahal",
   tagline: "Where Dreams Become Timeless Memories",

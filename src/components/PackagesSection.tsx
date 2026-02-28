@@ -1,3 +1,5 @@
+
+"PackagesSection.tsx"
 import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 import { HALL, generateWhatsAppLink } from "@/lib/constants";
@@ -18,11 +20,10 @@ const PackagesSection = () => {
             return (
               <div
                 key={pkg.name}
-                className={`relative rounded-lg p-8 border flex flex-col ${
-                  isPopular
+                className={`relative rounded-lg p-8 border flex flex-col ${isPopular
                     ? "gradient-gold border-primary shadow-lg md:scale-105 z-10"
                     : "bg-card border-secondary"
-                }`}
+                  }`}
               >
                 {isPopular && (
                   <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-foreground text-primary-foreground font-poppins text-[10px] font-semibold uppercase tracking-wider px-4 py-1 rounded-full">
@@ -53,11 +54,10 @@ const PackagesSection = () => {
                   href={generateWhatsAppLink(`Hi, I'm interested in the ${pkg.name} package (₹${pkg.price.toLocaleString("en-IN")}).`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`block text-center font-poppins text-xs font-semibold uppercase tracking-wider py-3 rounded-sm transition-all hover:-translate-y-0.5 ${
-                    isPopular
+                  className={`block text-center font-poppins text-xs font-semibold uppercase tracking-wider py-3 rounded-sm transition-all hover:-translate-y-0.5 ${isPopular
                       ? "bg-foreground text-primary-foreground hover:bg-foreground/90"
                       : "bg-primary text-primary-foreground hover:bg-gold-dark"
-                  }`}
+                    }`}
                 >
                   Get This Package
                 </a>

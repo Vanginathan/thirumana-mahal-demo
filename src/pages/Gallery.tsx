@@ -1,3 +1,7 @@
+
+
+
+"Gallery.tsx"
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -40,11 +44,10 @@ const Gallery = () => {
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className={`font-poppins text-xs font-semibold uppercase tracking-wider px-5 py-2 rounded-full transition-colors ${
-                  filter === cat
+                className={`font-poppins text-xs font-semibold uppercase tracking-wider px-5 py-2 rounded-full transition-colors ${filter === cat
                     ? "bg-primary text-primary-foreground"
                     : "border border-secondary text-muted-foreground hover:border-primary hover:text-primary"
-                }`}
+                  }`}
               >
                 {cat}
               </button>

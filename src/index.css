@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400;500;600&display=swap');
+/* Preload critical fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lora:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,28 +8,35 @@
 @layer base {
   :root {
     /* Wedding cream & gold palette — HSL values */
-    --background: 36 47% 96%;       /* #FAF7F2 cream */
-    --foreground: 22 37% 17%;       /* #3B2A1A brown-dark */
+    --background: 36 47% 96%;
+    /* #FAF7F2 cream */
+    --foreground: 22 37% 17%;
+    /* #3B2A1A brown-dark */
 
-    --card: 0 0% 100%;              /* white */
+    --card: 0 0% 100%;
+    /* white */
     --card-foreground: 22 37% 17%;
 
     --popover: 0 0% 100%;
     --popover-foreground: 22 37% 17%;
 
-    --primary: 37 38% 49%;          /* #C9A96E gold */
+    --primary: 37 38% 49%;
+    /* #C9A96E gold */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 36 47% 80%;        /* #E8D5B0 gold-light */
+    --secondary: 36 47% 80%;
+    /* #E8D5B0 gold-light */
     --secondary-foreground: 22 37% 17%;
 
     --muted: 36 47% 96%;
-    --muted-foreground: 14 17% 44%; /* #8B6355 brown-light */
+    --muted-foreground: 14 17% 44%;
+    /* #8B6355 brown-light */
 
     --accent: 36 47% 80%;
     --accent-foreground: 22 37% 17%;
 
-    --destructive: 4 72% 46%;       /* #C0392B booked red */
+    --destructive: 4 72% 46%;
+    /* #C0392B booked red */
     --destructive-foreground: 0 0% 100%;
 
     --border: 36 47% 80%;
@@ -40,11 +48,14 @@
     /* Custom tokens */
     --gold: 37 38% 49%;
     --gold-light: 36 47% 80%;
-    --gold-dark: 30 31% 50%;        /* #A8845A */
+    --gold-dark: 30 31% 50%;
+    /* #A8845A */
     --brown-dark: 22 37% 17%;
-    --brown-mid: 17 21% 29%;        /* #5C4033 */
+    --brown-mid: 17 21% 29%;
+    /* #5C4033 */
     --brown-light: 14 17% 44%;
-    --available: 120 20% 52%;       /* #6B9E6B */
+    --available: 120 20% 52%;
+    /* #6B9E6B */
     --booked: 4 72% 46%;
 
     --sidebar-background: 36 47% 96%;
@@ -67,7 +78,12 @@
     @apply bg-background text-foreground font-lora;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-playfair;
   }
 }
@@ -76,36 +92,47 @@
   .text-brown-mid {
     color: hsl(var(--brown-mid));
   }
+
   .text-brown-light {
     color: hsl(var(--brown-light));
   }
+
   .text-brown-dark {
     color: hsl(var(--brown-dark));
   }
+
   .bg-cream {
     background-color: hsl(var(--background));
   }
+
   .bg-gold-light {
     background-color: hsl(var(--gold-light));
   }
+
   .border-gold-light {
     border-color: hsl(var(--gold-light));
   }
+
   .text-gold {
     color: hsl(var(--gold));
   }
+
   .bg-available {
     background-color: hsl(var(--available));
   }
+
   .bg-booked {
     background-color: hsl(var(--booked));
   }
+
   .gradient-hero {
     background: linear-gradient(180deg, hsla(22, 37%, 17%, 0.55) 0%, hsla(22, 37%, 17%, 0.25) 100%);
   }
+
   .gradient-gold {
     background: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--gold-light)) 100%);
   }
+
   .font-label {
     @apply font-poppins text-xs font-semibold uppercase tracking-widest;
     color: hsl(var(--brown-light));
@@ -114,13 +141,27 @@
 
 /* Animations */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes pulse-whatsapp {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
 }
 
 .animate-fade-up {

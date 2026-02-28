@@ -1,3 +1,5 @@
+
+"GalleryPreview.tsx"
 import { Link } from "react-router-dom";
 import galleryStage from "@/assets/gallery-stage.jpg";
 import galleryDining from "@/assets/gallery-dining.jpg";

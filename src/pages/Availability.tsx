@@ -1,3 +1,6 @@
+
+
+"Availability.tsx"
 import { useState, useMemo } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -91,13 +94,12 @@ const Availability = () => {
                     key={i}
                     disabled={past || isBooked}
                     onClick={() => setSelected(dateStr)}
-                    className={`aspect-square rounded-full flex items-center justify-center text-sm font-poppins transition-all ${
-                      past ? "opacity-30 cursor-not-allowed" :
-                      isBooked ? "bg-booked text-primary-foreground opacity-70 cursor-not-allowed" :
-                      isSelected ? "bg-primary text-primary-foreground scale-110" :
-                      isToday ? "ring-2 ring-primary text-foreground hover:bg-primary/10" :
-                      "text-foreground hover:bg-available/20 cursor-pointer"
-                    }`}
+                    className={`aspect-square rounded-full flex items-center justify-center text-sm font-poppins transition-all ${past ? "opacity-30 cursor-not-allowed" :
+                        isBooked ? "bg-booked text-primary-foreground opacity-70 cursor-not-allowed" :
+                          isSelected ? "bg-primary text-primary-foreground scale-110" :
+                            isToday ? "ring-2 ring-primary text-foreground hover:bg-primary/10" :
+                              "text-foreground hover:bg-available/20 cursor-pointer"
+                      }`}
                   >
                     {day}
                   </button>

@@ -1,3 +1,5 @@
+
+"LocationSection.tsx"
 import { MapPin, Clock } from "lucide-react";
 import { HALL } from "@/lib/constants";
 
